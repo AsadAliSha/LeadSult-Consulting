@@ -1,0 +1,50 @@
+/* ── Collaborative Image Section ── */
+.ci-section {
+  width: 100%;
+  height: 647px;
+  overflow: hidden;
+  position: relative;
+
+  /* initial state: hidden */
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+/* triggered by IntersectionObserver */
+.ci-visible {
+  opacity: 1;
+}
+
+/* ── Image wrapper ── */
+.ci-img-wrap {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Image itself ── */
+.ci-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 67% 53%;
+  display: block;
+}
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .ci-section {
+    height: 480px;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .ci-section {
+    height: 320px;
+  }
+  .ci-img {
+    object-position: center center;
+  }
+}

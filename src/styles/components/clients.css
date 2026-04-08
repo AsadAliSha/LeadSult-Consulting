@@ -1,0 +1,120 @@
+/* ── Our Clients ── */
+.cl-section {
+  background: #ffffff;
+  padding: 100px 64px;
+  box-sizing: border-box;
+}
+
+.cl-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 80px;
+}
+
+.cl-left { flex: 0 0 300px; }
+
+.cl-heading {
+  font-size: clamp(36px, 4.5vw, 60px);
+  font-weight: 700;
+  color: #000209;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.cl-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.cl-desc {
+  font-size: clamp(14px, 1.3vw, 20px);
+  color: #000209;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.cl-logos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  row-gap: 32px;
+  column-gap: 24px;
+  align-items: center;
+}
+
+.cl-logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.cl-logo-item:hover { opacity: 0.65; transform: scale(1.04); }
+
+.client-logo-svg {
+  width: 100%;
+  max-width: 200px;
+  height: 52px;
+  overflow: visible;
+}
+
+.cl-logo-moneys .client-logo-svg { max-width: 220px; height: 40px; }
+
+/* ── Animations ── */
+.cl-fade-left {
+  opacity: 0;
+  transform: translateX(-44px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.cl-fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.cl-visible { opacity: 1 !important; transform: none !important; }
+
+@keyframes cl-pop {
+  0%   { opacity: 0; transform: scale(0.85) translateY(16px); }
+  70%  { transform: scale(1.04) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.cl-logo-item.cl-visible { animation: cl-pop 0.55s ease forwards; }
+
+/* ── Large screen (1440px+) ── */
+@media (min-width: 1440px) {
+  .cl-section { padding: 120px 80px; }
+  .cl-left { flex: 0 0 360px; }
+  .client-logo-svg { max-width: 230px; }
+}
+
+/* ── Tablet (1024px) ── */
+@media (max-width: 1024px) {
+  .cl-section { padding: 72px 36px; }
+  .cl-inner { gap: 48px; }
+  .cl-left { flex: 0 0 220px; }
+  .cl-logos { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Mobile (768px) ── */
+@media (max-width: 768px) {
+  .cl-section { padding: 56px 20px; }
+  .cl-inner { flex-direction: column; gap: 32px; }
+  .cl-left { flex: none; width: 100%; }
+  .cl-heading { white-space: normal; }
+  .cl-logos { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .client-logo-svg { max-width: 140px; height: 44px; }
+}
+
+/* ── Small mobile (480px) ── */
+@media (max-width: 480px) {
+  .cl-section { padding: 48px 16px; }
+  .cl-logos { grid-template-columns: 1fr; }
+}

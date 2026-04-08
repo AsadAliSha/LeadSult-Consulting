@@ -1,0 +1,118 @@
+/* ── Testimonials Section ── */
+.tm-section {
+  background: #ffffff;
+  padding: 100px 64px;
+  box-sizing: border-box;
+}
+
+.tm-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+.tm-left {
+  flex: 0 0 300px;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 8px;
+}
+
+.tm-heading {
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 700;
+  color: #000209;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.tm-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.tm-card {
+  background: #FF6B15;
+  border-radius: 16px;
+  padding: 32px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 220px;
+}
+
+.tm-star-icon {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+.tm-quote {
+  font-size: clamp(13px, 1.2vw, 16px);
+  color: #000209;
+  line-height: 1.7;
+  margin: 20px 0 24px;
+  flex: 1;
+}
+
+.tm-author {
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 500;
+  color: #000209;
+  margin-top: auto;
+}
+
+/* ── Animations ── */
+.tm-heading-anim {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.tm-card-from-left {
+  opacity: 0;
+  transform: translateX(-50px) scale(0.95);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.tm-card-from-right {
+  opacity: 0;
+  transform: translateX(50px) scale(0.95);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.tm-visible { opacity: 1 !important; transform: none !important; }
+
+/* ── Large screen (1440px+) ── */
+@media (min-width: 1440px) {
+  .tm-section { padding: 120px 80px; }
+  .tm-left { flex: 0 0 360px; }
+  .tm-card { padding: 40px 36px 32px; min-height: 260px; }
+}
+
+/* ── Tablet (1024px) ── */
+@media (max-width: 1024px) {
+  .tm-section { padding: 72px 36px; }
+  .tm-inner { gap: 40px; }
+  .tm-left { flex: 0 0 200px; }
+}
+
+/* ── Mobile (768px) ── */
+@media (max-width: 768px) {
+  .tm-section { padding: 56px 20px; }
+  .tm-inner { flex-direction: column; gap: 32px; }
+  .tm-left { flex: none; width: 100%; }
+  .tm-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .tm-card { padding: 24px 20px 20px; min-height: 180px; }
+}
+
+/* ── Small mobile (480px) ── */
+@media (max-width: 480px) {
+  .tm-section { padding: 48px 16px; }
+  .tm-grid { grid-template-columns: 1fr; }
+}

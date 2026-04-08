@@ -1,0 +1,126 @@
+/* ── Services Section ── */
+.services-section {
+  background: #0d1b3e;
+  padding: 100px 64px;
+  box-sizing: border-box;
+}
+
+.services-wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.services-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 52px;
+}
+
+.services-heading {
+  font-size: clamp(26px, 3.2vw, 40px);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.services-desc {
+  font-size: clamp(15px, 1.3vw, 20px);
+  color: #ffffff;
+  line-height: 1.75;
+  margin: 6px 0 0 0;
+}
+
+.services-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sc-card {
+  background: #f0ede8;
+  border-radius: 12px;
+  padding: 32px 36px 36px;
+  width: 55%;
+  min-width: 260px;
+  box-sizing: border-box;
+}
+
+.sc-card--right { align-self: flex-end; }
+.sc-card--left  { align-self: flex-start; }
+
+.sc-icon { display: block; margin-bottom: 24px; }
+
+.sc-title {
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.sc-desc {
+  font-size: clamp(14px, 1.3vw, 20px);
+  color: #000209;
+  line-height: 1.75;
+  margin: 0;
+}
+
+/* ── Animations ── */
+.sc-fade-up {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.sc-card--right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.sc-card--left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.sc-visible {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ── Large screen (1440px+) ── */
+@media (min-width: 1440px) {
+  .services-section { padding: 120px 80px; }
+  .sc-card { width: 52%; padding: 40px 44px; }
+}
+
+/* ── Tablet (1024px) ── */
+@media (max-width: 1024px) {
+  .services-section { padding: 72px 36px; }
+  .sc-card { width: 65%; }
+  .services-header { gap: 24px; }
+}
+
+/* ── Mobile (768px) ── */
+@media (max-width: 768px) {
+  .services-section { padding: 56px 20px; }
+  .services-header { flex-direction: column; gap: 12px; margin-bottom: 36px; }
+  .services-heading { white-space: normal; }
+  .sc-card {
+    width: 100% !important;
+    align-self: unset !important;
+    padding: 24px 20px;
+  }
+  .sc-card--right,
+  .sc-card--left { transform: translateY(30px); }
+}
+
+/* ── Small mobile (480px) ── */
+@media (max-width: 480px) {
+  .services-section { padding: 48px 16px; }
+}

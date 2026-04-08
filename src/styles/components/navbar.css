@@ -1,0 +1,128 @@
+/* ── Navbar ── */
+.leadsult-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 64px;
+  height: 68px;
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.navbar-brand-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: #1a1a1a;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-link {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1a1a1a;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+
+.navbar-link:hover { color: #F55139; }
+
+/* Reset button used as nav link */
+.navbar-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.navbar-hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 0;
+}
+
+.navbar-mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 68px;
+  z-index: 999;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.navbar-mobile-menu--open {
+  max-height: 320px;
+  padding: 8px 0;
+}
+
+.navbar-mobile-link {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1a1a1a;
+  text-decoration: none;
+  padding: 13px 24px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.navbar-mobile-link:hover {
+  background: #fff5f3;
+  color: #F55139;
+}
+
+/* ── Large screen (1440px+) ── */
+@media (min-width: 1440px) {
+  .leadsult-navbar {
+    padding: 0 80px;
+    height: 72px;
+  }
+  .navbar-link { font-size: 16px; }
+}
+
+/* ── Tablet (1024px) ── */
+@media (max-width: 1024px) {
+  .leadsult-navbar { padding: 0 36px; }
+}
+
+/* ── Mobile (768px) ── */
+@media (max-width: 768px) {
+  .leadsult-navbar { padding: 0 20px; }
+  .navbar-links { display: none; }
+  .navbar-hamburger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .navbar-mobile-menu { display: flex; }
+}

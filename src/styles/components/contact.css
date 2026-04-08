@@ -1,0 +1,210 @@
+/* ── Stay Connected / Contact Section ── */
+.ct-section {
+  background: #EAE9E6;
+  padding: 100px 64px;
+  box-sizing: border-box;
+}
+
+.ct-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 80px;
+}
+
+.ct-left {
+  flex: 0 0 300px;
+  padding-top: 8px;
+  position: sticky;
+  top: 100px;
+}
+
+.ct-heading {
+  font-size: clamp(36px, 4.5vw, 60px);
+  font-weight: 700;
+  color: #000209;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin: 0;
+}
+
+.ct-right { flex: 1; }
+
+.ct-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ct-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.ct-field { display: flex; flex-direction: column; gap: 6px; }
+
+.ct-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #000209;
+  letter-spacing: 0.01em;
+}
+
+.ct-required { color: #000209; }
+
+.ct-input {
+  height: 48px;
+  border: none;
+  border-bottom: 1.5px solid #9a9a9a;
+  border-radius: 0;
+  padding: 0 4px;
+  font-size: 15px;
+  color: #000209;
+  background: #EAE9E6;
+  outline: none;
+  transition: border-color 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.ct-input:focus { border-bottom-color: #000209; }
+
+.ct-phone-wrap {
+  display: flex;
+  align-items: stretch;
+  border: none;
+  border-bottom: 1.5px solid #9a9a9a;
+  background: #EAE9E6;
+  transition: border-color 0.2s ease;
+}
+
+.ct-phone-wrap:focus-within { border-bottom-color: #000209; }
+
+.ct-country-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 12px 0 4px;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  color: #000209;
+  flex-shrink: 0;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.ct-country-btn::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 20%;
+  height: 60%;
+  width: 1.5px;
+  background: #9a9a9a;
+}
+
+.ct-country-btn:hover { color: #e8541a; }
+
+.ct-phone-input {
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding-left: 10px !important;
+  flex: 1;
+}
+
+.ct-textarea {
+  border: none;
+  border-bottom: 1.5px solid #9a9a9a;
+  border-radius: 0;
+  padding: 10px 4px;
+  font-size: 15px;
+  color: #000209;
+  background: #EAE9E6;
+  outline: none;
+  resize: none;
+  min-height: 120px;
+  transition: border-color 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  line-height: 1.6;
+}
+
+.ct-textarea:focus { border-bottom-color: #000209; }
+
+.ct-submit-row { display: flex; align-items: center; }
+
+.ct-submit-btn {
+  background: #000209;
+  color: #ffffff;
+  border: none;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 13px 36px;
+  letter-spacing: 0.03em;
+  border-radius: 4px;
+  display: inline-block;
+  transition: background 0.2s ease;
+  text-decoration: none;
+}
+
+.ct-submit-btn:hover {
+  text-decoration: underline;
+  text-decoration-color: #ffffff;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.ct-submit-btn:active,
+.ct-submit-btn:focus { text-decoration: none; outline: none; }
+
+.ct-submit-btn:focus-visible { outline: none; }
+
+/* ── Animations ── */
+.ct-fade-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.ct-fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.ct-visible { opacity: 1 !important; transform: none !important; }
+
+/* ── Large screen (1440px+) ── */
+@media (min-width: 1440px) {
+  .ct-section { padding: 120px 80px; }
+  .ct-left { flex: 0 0 360px; }
+}
+
+/* ── Tablet (1024px) ── */
+@media (max-width: 1024px) {
+  .ct-section { padding: 72px 36px; }
+  .ct-inner { gap: 48px; }
+  .ct-left { flex: 0 0 220px; }
+}
+
+/* ── Mobile (768px) ── */
+@media (max-width: 768px) {
+  .ct-section { padding: 56px 20px; }
+  .ct-inner { flex-direction: column; gap: 32px; }
+  .ct-left { flex: none; width: 100%; position: static; }
+  .ct-row { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* ── Small mobile (480px) ── */
+@media (max-width: 480px) {
+  .ct-section { padding: 48px 16px; }
+}

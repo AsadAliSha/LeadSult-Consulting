@@ -1,0 +1,127 @@
+/* ── Our Numbers ── */
+.on-section {
+  background: #ffffff;
+  padding: 100px 64px;
+  box-sizing: border-box;
+}
+
+.on-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 80px;
+}
+
+.on-left { flex: 0 0 280px; }
+
+.on-heading {
+  font-size: clamp(32px, 4vw, 72px);
+  font-weight: 700;
+  color: #000209;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.on-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.on-desc {
+  font-size: clamp(14px, 1.3vw, 20px);
+  color: #000209;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.on-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.on-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 40px 36px;
+  background: #0d1b3e;
+  border-radius: 16px;
+  min-height: 260px;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.on-number {
+  font-size: clamp(52px, 6vw, 96px);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.on-label {
+  font-size: clamp(14px, 1.2vw, 20px);
+  color: rgba(255,255,255,0.85);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* ── Animations ── */
+.on-fade-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.on-fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.on-visible {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ── Large screen (1440px+) ── */
+@media (min-width: 1440px) {
+  .on-section { padding: 120px 80px; }
+  .on-left { flex: 0 0 340px; }
+  .on-card { min-height: 300px; padding: 48px 40px; }
+}
+
+/* ── Tablet (1024px) ── */
+@media (max-width: 1024px) {
+  .on-section { padding: 72px 36px; }
+  .on-inner { gap: 48px; }
+  .on-left { flex: 0 0 200px; }
+  .on-card { min-height: 200px; padding: 32px 28px; }
+}
+
+/* ── Mobile (768px) ── */
+@media (max-width: 768px) {
+  .on-section { padding: 56px 20px; }
+  .on-inner { flex-direction: column; gap: 32px; }
+  .on-left { flex: none; width: 100%; }
+  .on-heading { white-space: normal; }
+  .on-grid { gap: 12px; }
+  .on-card { min-height: 170px; padding: 28px 24px; border-radius: 12px; }
+}
+
+/* ── Small mobile (480px) ── */
+@media (max-width: 480px) {
+  .on-section { padding: 48px 16px; }
+  .on-grid { grid-template-columns: 1fr; }
+  .on-card { min-height: 150px; }
+}
