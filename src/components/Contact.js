@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
+import emailjs from '@emailjs/browser'
 
-/* ── Reveal hook — threshold 0 so it fires even at top of page ── */
+// ─────────────────────────────────────────────
+//  👇 YAHAN APNI 3 VALUES FILL KARO
+// ─────────────────────────────────────────────
+const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID'   // e.g. service_abc123
+const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID'  // e.g. template_xyz789
+const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY'   // e.g. abc123XYZ
+// ─────────────────────────────────────────────
+
+/* ── Reveal hook ── */
 const useReveal = (delay = 0) => {
   const ref = useRef(null)
   useEffect(() => {
@@ -35,6 +44,14 @@ const ChevronIcon = () => (
   </svg>
 )
 
+/* ── Success checkmark icon ── */
+const CheckIcon = () => (
+  <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="32" cy="32" r="32" fill="#e8541a" />
+    <path d="M18 32 L27 42 L46 22" stroke="white" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
 const Contact = () => {
   const [form, setForm] = useState({
     firstName: '',
@@ -43,17 +60,64 @@ const Contact = () => {
     email: '',
     message: '',
   })
+  const [errors, setErrors]     = useState({})
+  const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading]   = useState(false)
 
-  const headingRef  = useReveal(0)
-  const formRef     = useReveal(150)
+  const headingRef = useReveal(0)
+  const formRef    = useReveal(150)
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value })
+    // clear field error on change
+    if (errors[e.target.name]) {
+      setErrors({ ...errors, [e.target.name]: '' })
+    }
+  }
+
+  const validate = () => {
+    const newErrors = {}
+    if (!form.firstName.trim()) newErrors.firstName = 'First name is required'
+    if (!form.lastName.trim())  newErrors.lastName  = 'Last name is required'
+    if (!form.phone.trim())     newErrors.phone     = 'Phone is required'
+    if (!form.email.trim())     newErrors.email     = 'Email is required'
+    else if (!/\S+@\S+\.\S+/.test(form.email)) newErrors.email = 'Enter a valid email'
+    if (!form.message.trim())   newErrors.message   = 'Message is required'
+    return newErrors
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    // form submission logic here
+    const newErrors = validate()
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors)
+      return
+    }
+    setLoading(true)
+
+    const templateParams = {
+      from_name:  `${form.firstName} ${form.lastName}`,
+      from_email: form.email,
+      phone:      form.phone,
+      message:    form.message,
+    }
+
+    emailjs
+      .send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams, EMAILJS_PUBLIC_KEY)
+      .then(() => {
+        setLoading(false)
+        setSubmitted(true)
+      })
+      .catch(() => {
+        setLoading(false)
+        setErrors({ submit: 'Something went wrong. Please try again.' })
+      })
+  }
+
+  const handleReset = () => {
+    setSubmitted(false)
+    setForm({ firstName: '', lastName: '', phone: '', email: '', message: '' })
+    setErrors({})
   }
 
   return (
@@ -67,99 +131,108 @@ const Contact = () => {
           </h2>
         </div>
 
-        {/* ── Right: form ── */}
+        {/* ── Right: form or success ── */}
         <div className="ct-right ct-fade-up" ref={formRef}>
-          <form className="ct-form" onSubmit={handleSubmit} noValidate>
 
-            {/* Row 1: First + Last name */}
-            <div className="ct-row">
-              <div className="ct-field">
-                <label className="ct-label">
-                  First name <span className="ct-required">*</span>
-                </label>
-                <input
-                  className="ct-input"
-                  type="text"
-                  name="firstName"
-                  value={form.firstName}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-              <div className="ct-field">
-                <label className="ct-label">
-                  Last name <span className="ct-required">*</span>
-                </label>
-                <input
-                  className="ct-input"
-                  type="text"
-                  name="lastName"
-                  value={form.lastName}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-            </div>
-
-            {/* Row 2: Phone */}
-            <div className="ct-field">
-              <label className="ct-label">
-                Phone <span className="ct-required">*</span>
-              </label>
-              <div className="ct-phone-wrap">
-                <button type="button" className="ct-country-btn" aria-label="Select country code">
-                  <GlobeIcon />
-                  <ChevronIcon />
-                </button>
-                <input
-                  className="ct-input ct-phone-input"
-                  type="tel"
-                  name="phone"
-                  value={form.phone}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-            </div>
-
-            {/* Row 3: Email */}
-            <div className="ct-field">
-              <label className="ct-label">
-                Email <span className="ct-required">*</span>
-              </label>
-              <input
-                className="ct-input"
-                type="email"
-                name="email"
-                value={form.email}
-                onChange={handleChange}
-                required
-              />
-            </div>
-
-            {/* Row 4: Message */}
-            <div className="ct-field">
-              <label className="ct-label">
-                Write a message <span className="ct-required">*</span>
-              </label>
-              <textarea
-                className="ct-textarea"
-                name="message"
-                value={form.message}
-                onChange={handleChange}
-                required
-                rows={5}
-              />
-            </div>
-
-            {/* Row 5: Submit */}
-            <div className="ct-submit-row">
-              <button type="submit" className="ct-submit-btn">
-                Submit
+          {submitted ? (
+            /* ── Success State ── */
+            <div className="ct-success">
+              <CheckIcon />
+              <h3 className="ct-success-title">Message Sent!</h3>
+              <p className="ct-success-msg">
+                Thank you, <strong>{form.firstName}</strong>! We&apos;ve received your message and will get back to you shortly.
+              </p>
+              <button className="ct-submit-btn" onClick={handleReset}>
+                Send Another Message
               </button>
             </div>
+          ) : (
+            /* ── Form ── */
+            <form className="ct-form" onSubmit={handleSubmit} noValidate>
 
-          </form>
+              {/* Row 1: First + Last name */}
+              <div className="ct-row">
+                <div className="ct-field">
+                  <label className="ct-label">First name <span className="ct-required">*</span></label>
+                  <input
+                    className={`ct-input ${errors.firstName ? 'ct-input-error' : ''}`}
+                    type="text"
+                    name="firstName"
+                    value={form.firstName}
+                    onChange={handleChange}
+                  />
+                  {errors.firstName && <span className="ct-error-msg">{errors.firstName}</span>}
+                </div>
+                <div className="ct-field">
+                  <label className="ct-label">Last name <span className="ct-required">*</span></label>
+                  <input
+                    className={`ct-input ${errors.lastName ? 'ct-input-error' : ''}`}
+                    type="text"
+                    name="lastName"
+                    value={form.lastName}
+                    onChange={handleChange}
+                  />
+                  {errors.lastName && <span className="ct-error-msg">{errors.lastName}</span>}
+                </div>
+              </div>
+
+              {/* Row 2: Phone */}
+              <div className="ct-field">
+                <label className="ct-label">Phone <span className="ct-required">*</span></label>
+                <div className={`ct-phone-wrap ${errors.phone ? 'ct-input-error' : ''}`}>
+                  <button type="button" className="ct-country-btn" aria-label="Select country code">
+                    <GlobeIcon />
+                    <ChevronIcon />
+                  </button>
+                  <input
+                    className="ct-input ct-phone-input"
+                    type="tel"
+                    name="phone"
+                    value={form.phone}
+                    onChange={handleChange}
+                  />
+                </div>
+                {errors.phone && <span className="ct-error-msg">{errors.phone}</span>}
+              </div>
+
+              {/* Row 3: Email */}
+              <div className="ct-field">
+                <label className="ct-label">Email <span className="ct-required">*</span></label>
+                <input
+                  className={`ct-input ${errors.email ? 'ct-input-error' : ''}`}
+                  type="email"
+                  name="email"
+                  value={form.email}
+                  onChange={handleChange}
+                />
+                {errors.email && <span className="ct-error-msg">{errors.email}</span>}
+              </div>
+
+              {/* Row 4: Message */}
+              <div className="ct-field">
+                <label className="ct-label">Write a message <span className="ct-required">*</span></label>
+                <textarea
+                  className={`ct-textarea ${errors.message ? 'ct-input-error' : ''}`}
+                  name="message"
+                  value={form.message}
+                  onChange={handleChange}
+                  rows={5}
+                />
+                {errors.message && <span className="ct-error-msg">{errors.message}</span>}
+              </div>
+
+              {/* Row 5: Submit */}
+              <div className="ct-submit-row">
+                <button type="submit" className="ct-submit-btn" disabled={loading}>
+                  {loading ? 'Sending...' : 'Submit'}
+                </button>
+              </div>
+              {errors.submit && (
+                <span className="ct-error-msg">{errors.submit}</span>
+              )}
+
+            </form>
+          )}
         </div>
 
       </div>
